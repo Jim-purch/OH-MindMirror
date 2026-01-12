@@ -28,16 +28,52 @@ export interface Message {
   timestamp: number;
 }
 
+export interface ToyDefinition {
+  id: string;
+  name: string;
+  category: string;
+  svg: string; // SVG path content or full SVG string
+  defaultColor?: string;
+}
+
+export interface PlacedToy {
+  id: string; // Unique ID for this placed instance
+  toyId: string; // ID of the toy type
+  name: string;
+  x: number; // Percentage 0-100
+  y: number; // Percentage 0-100
+  rotation: number; // Degrees 0-360
+  scale: number; // Scale factor, default 1
+  emoji?: string; // Kept for backward compatibility or as fallback
+}
+
+export interface SandplayScene {
+  id: string;
+  name: string;
+  backgroundStyle: React.CSSProperties;
+  description: string;
+}
+
+export interface SandplayData {
+  sceneId?: string;
+  placedToys: PlacedToy[];
+  description?: string;
+}
+
+export type SessionType = 'oh-card' | 'sandplay';
+
 export interface Session {
   id: string;
+  type?: SessionType; // Optional for backward compatibility, defaults to 'oh-card'
   createdAt: number;
   lastUpdated: number;
-  cards: CardCombination;
+  cards?: CardCombination; // Optional, present if type is 'oh-card'
+  sandplayData?: SandplayData; // Optional, present if type is 'sandplay'
   messages: Message[];
   title?: string;
 }
 
-export type ViewState = 'welcome' | 'draw' | 'chat';
+export type ViewState = 'welcome' | 'draw' | 'chat' | 'sandplay';
 
 // API 配置设置
 export interface ApiSettings {
